@@ -10,7 +10,6 @@ Packager:       Salman Shafi <hello@salmanshafi.net>
 
 Source0:        https://github.com/AdguardTeam/dnsproxy/releases/download/v%{version}/dnsproxy-linux-amd64-v%{version}.tar.gz
 Source1:        https://github.com/AdguardTeam/dnsproxy/releases/download/v%{version}/dnsproxy-linux-arm64-v%{version}.tar.gz
-Source10:       https://raw.githubusercontent.com/AdguardTeam/dnsproxy/v%{version}/config.yaml.dist
 Source90:       https://raw.githubusercontent.com/AdguardTeam/dnsproxy/v%{version}/LICENSE
 
 BuildRequires:  systemd-rpm-macros
@@ -27,12 +26,13 @@ load-balanced or fastest-address upstream modes.
 %ifarch x86_64
 tar -xzf %{SOURCE0}
 mv linux-amd64/dnsproxy .
+mv linux-amd64/config.yaml.dist config.yaml
 %endif
 %ifarch aarch64
 tar -xzf %{SOURCE1}
 mv linux-arm64/dnsproxy .
+mv linux-arm64/config.yaml.dist config.yaml
 %endif
-cp %{SOURCE10} config.yaml
 cp %{SOURCE90} LICENSE
 
 cat > dnsproxy.sysusers.conf << 'EOF'
@@ -109,5 +109,5 @@ exit 0
 %changelog
 * Fri Dec 11 2026 Salman Shafi <hello@salmanshafi.net> - 0.87.1-1
 - Initial package of dnsproxy 0.87.1 from upstream release binaries
-- Ship upstream config.yaml.dist as default configuration
+- Ship upstream default config from the release tarball
 - Add systemd unit that will run dnsproxy on non-root user safely
